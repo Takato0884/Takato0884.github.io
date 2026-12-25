@@ -11110,7 +11110,7 @@ h2 + .group-title {
 @media (max-width: 767.98px) {
   #about {
     flex-direction: column-reverse;
-    align-items: flex-start;
+    align-items: center;
     gap: 2rem;
     padding: 3rem 0;
   }
@@ -11124,6 +11124,20 @@ h2 + .group-title {
   }
   #about h1 {
     font-size: 2.25rem;
+  }
+  /* center the short lines; the paragraph stays left-aligned for reading */
+  #about h1,
+  .name-sub,
+  .affiliation {
+    text-align: center;
+    text-wrap: balance;
+  }
+  .affiliation {
+    word-break: keep-all; /* break Japanese only at spaces */
+    overflow-wrap: anywhere;
+  }
+  .profile-links {
+    justify-content: center;
   }
   .page-section {
     padding: 3rem 0;
@@ -11190,10 +11204,21 @@ h2 + .group-title {
 .entry .note {
   color: var(--muted);
 }
-/* own name in an author list */
+/* own name: underlined, so that only the paper title is bold and bright */
 .pub-authors strong {
-  font-weight: 700;
-  color: var(--ink);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+#publications .pub-title {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+#publications .pub-authors {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
 }
 /* Conference / journal name, above the paper title */
 #publications .pub-venue {
