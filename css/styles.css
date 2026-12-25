@@ -11042,23 +11042,34 @@ h2 + .group-title {
   padding: 5rem 0;
   --accent: var(--ink); /* the cover stays neutral */
 }
+/* photo with the name right under it */
+.about-id {
+  flex: 0 0 auto;
+  min-width: calc(14rem + 18px); /* photo plus its ring */
+  text-align: center;
+}
 .about-text {
   flex: 1 1 0;
   min-width: 0;
 }
 .about-photo {
-  flex: 0 0 auto;
+  display: block;
   width: 14rem;
+  max-width: none;
   height: 14rem;
   border-radius: 50%;
   object-fit: cover;
-  margin: 9px; /* room for the ring, so it stays inside the column */
+  margin: 9px auto;
   outline: 2px solid var(--line);
   outline-offset: 7px;
 }
 #about h1 {
-  font-size: 2.75rem;
+  margin-top: 1.75rem;
+  font-size: 2.1rem;
   line-height: 1.2;
+}
+html[lang="ja"] #about h1 {
+  font-size: 2.5rem;
 }
 .name-sub {
   margin-top: 0.25rem;
@@ -11066,7 +11077,7 @@ h2 + .group-title {
   color: var(--muted);
 }
 .affiliation {
-  margin: 1.25rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   font-size: 0.95rem;
@@ -11109,9 +11120,8 @@ h2 + .group-title {
 }
 @media (max-width: 767.98px) {
   #about {
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 2rem;
+    flex-direction: column;
+    gap: 1.25rem;
     padding: 3rem 0;
   }
   .about-text {
@@ -11122,17 +11132,10 @@ h2 + .group-title {
     width: 9rem;
     height: 9rem;
   }
-  #about h1 {
-    font-size: 2.25rem;
-  }
   /* center the short lines; the paragraph stays left-aligned for reading */
-  #about h1,
-  .name-sub,
   .affiliation {
     text-align: center;
     text-wrap: balance;
-  }
-  .affiliation {
     word-break: keep-all; /* break Japanese only at spaces */
     overflow-wrap: anywhere;
   }
