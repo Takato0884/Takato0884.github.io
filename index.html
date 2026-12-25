@@ -10,338 +10,331 @@
         <link rel="alternate" hreflang="en" href="https://takato0884.github.io/index-en.html" />
         <link rel="alternate" hreflang="x-default" href="https://takato0884.github.io/" />
         <title>林 貴斗 (Takato Hayashi) - Homepage</title>
+        <!-- Apply a saved light-mode choice before first paint (night mode is the default) -->
+        <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
         <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
         <!-- Font Awesome icons (free version)-->
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Yusei+Magic&display=swap" rel="stylesheet" type="text/css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css?v=19" rel="stylesheet" />
+        <link href="css/styles.css?v=30" rel="stylesheet" />
     </head>
     <body id="page-top">
         <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-            <a class="navbar-brand js-scroll-trigger" href="#page-top">
-                <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="img/profile.png?v=2" alt="林 貴斗 (Takato Hayashi)" />
-                <span class="d-block d-lg-none">林 貴斗</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-            <a class="lang-switch" href="index-en.html" aria-label="Switch to English"><i class="fas fa-globe"></i><span>EN</span></a>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#publications">Publications</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Education</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#awards">Awards</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#activities">Activities</a></li>
-                </ul>
+        <nav class="navbar navbar-expand-md navbar-light fixed-top" id="mainNav">
+            <div class="nav-inner">
+                <a class="navbar-brand" href="#page-top">林 貴斗</a>
+                <a class="lang-switch" href="index-en.html" aria-label="Switch to English" lang="en">English</a>
+                <button class="theme-toggle" type="button" aria-label="ライト／ナイトモードを切り替え"><i class="fas fa-sun icon-sun"></i><i class="fas fa-moon icon-moon"></i></button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#awards">Awards</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#activities">Activities</a></li>
+                    </ul>
+                </div>
             </div>
         </nav>
         <!-- Page Content-->
-        <div class="container-fluid p-0">
+        <main class="page">
             <!-- About-->
-            <section class="resume-section" id="about">
-                <div class="resume-section-content">
-                    <img class="img-profile-about rounded-circle d-block mx-auto d-lg-none mb-4" src="img/profile.png?v=2" alt="林 貴斗 (Takato Hayashi)" />
-                    <h1 class="mb-0">
-                        林
-                        <span class="text-primary">貴斗</span>
-                    </h1>
-                    <div class="subheading mb-2">Takato Hayashi</div>
-                    <div class="subheading affiliation mb-5">
-                        北陸先端科学技術大学院大学 (JAIST) 博士後期課程3年<br />
-                        科学技術振興機構 (JST) 次世代AI人材育成プログラム(BOOST) 研究員
-                    </div>
-                    <p class="lead mb-3">ユーザーの意図や嗜好に沿った支援ができるパーソナライズAIの研究に取り組んでいます。最近は特に、「特定の感情や印象を誘発させるための画像編集技術」や「解釈と編集が可能なパーソナライズAI」に関する研究に取り組んでいます。</p>
-                    <p class="keywords mb-5"><strong>Keyword：</strong>感情コンピューティング，コンピュータビジョン，パーソナライズAI</p>
-                    <div class="social-icons">
-                        <a class="social-icon" href="mailto:hayashi0884@jaist.ac.jp" title="Email"><i class="fas fa-envelope"></i></a>
-                        <a class="social-icon" href="https://scholar.google.jp/citations?hl=ja&user=zBEaK0UAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-                        <a class="social-icon" href="https://github.com/Takato0884" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+            <section class="page-section" id="about">
+                <div class="about-text">
+                    <h1>林 貴斗</h1>
+                    <div class="name-sub">Takato Hayashi</div>
+                    <ul class="affiliation">
+                        <li>北陸先端科学技術大学院大学 (JAIST) 博士後期課程3年</li>
+                        <li>科学技術振興機構 (JST) 次世代AI人材育成プログラム(BOOST) 研究員</li>
+                    </ul>
+                    <p class="about-lead">ユーザーの意図や嗜好に沿った支援ができるパーソナライズAIの研究に取り組んでいます。最近は特に、「特定の感情や印象を誘発させるための画像編集技術」や「解釈と編集が可能なパーソナライズAI」に関する研究に取り組んでいます。</p>
+                    <p class="keywords"><strong>Keyword：</strong>感情コンピューティング，コンピュータビジョン，パーソナライズAI</p>
+                    <div class="profile-links">
+                        <a href="mailto:hayashi0884@jaist.ac.jp"><i class="fas fa-envelope"></i><span>Email</span></a>
+                        <a href="https://scholar.google.jp/citations?hl=ja&user=zBEaK0UAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i><span>Google Scholar</span></a>
+                        <a href="https://github.com/Takato0884" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub</span></a>
                     </div>
                 </div>
+                <img class="about-photo" src="img/profile.png?v=2" alt="林 貴斗 (Takato Hayashi)" />
             </section>
-            <hr class="m-0" />
             <!-- Publications-->
-            <section class="resume-section" id="publications">
+            <section class="page-section" id="publications">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">研究業績</h2>
+                    <h2>研究業績</h2>
 
-                    <div class="subheading mb-4">国際論文誌（査読付き）</div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="group-title">国際論文誌（査読付き）</div>
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">IEEE Access</span> <span class="pub-type pub-type-if">IF=3.4</span></div>
                             <h3 class="pub-title mb-1"><a href="https://ieeexplore.ieee.org/document/10158500" target="_blank" rel="noopener">A Ranking Model for Evaluation of Conversation Partners Based on Rapport Levels</a></h3>
-                            <div class="pub-authors mb-1"><strong>Takato Hayashi</strong>, Candy Olivia Mawalim, Ryo Ishii, Akira Morikawa, Atsushi Fukayama, Takao Nakamura, Shogo Okada</div>
-                            <div class="pub-venue mb-0">IEEE Access <span class="pub-type pub-type-if">IF=3.4</span></div>
+                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Candy Olivia Mawalim, Ryo Ishii, Akira Morikawa, Atsushi Fukayama, Takao Nakamura, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2023</span></div>
+                        <div class="entry-date">2023</div>
                     </div>
 
-                    <div class="subheading mb-4">国際会議（査読付き）</div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="group-title">国際会議（査読付き）</div>
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">ICLR'27 <span class="pub-flag" title="United States">🇺🇸</span></span></div>
                             <h3 class="pub-title mb-1"><a href="https://openreview.net/forum?id=va3kwdYWXR" target="_blank" rel="noopener">Faithful Textual Explanations for Interpretable Image Aesthetic Assessment</a></h3>
-                            <div class="pub-authors mb-1"><strong>Takato Hayashi</strong>, Kalin Stefanov, Candy Olivia Mawalim, Hiroaki Takahara, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
-                            <div class="pub-venue mb-0">ICLR 2027 <span class="pub-flag" title="United States">🇺🇸</span></div>
+                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Kalin Stefanov, Candy Olivia Mawalim, Hiroaki Takahara, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2027</span></div>
+                        <div class="entry-date">2027</div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">HAI'26 <span class="pub-flag" title="Japan (Fukuoka)">🇯🇵</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
                             <h3 class="pub-title mb-1"><a href="https://dl.acm.org/doi/10.1145/3841580.3845665" target="_blank" rel="noopener">Examining the Relationship between User Closing Behavior and Rapport in Real-World Human-Robot Interaction</a></h3>
-                            <div class="pub-authors mb-1">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
-                            <div class="pub-venue mb-0">HAI 2026 <span class="pub-flag" title="Japan (Fukuoka)">🇯🇵</span> <span class="pub-type pub-type-poster">Poster</span></div>
+                            <div class="pub-authors">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026</span></div>
+                        <div class="entry-date">2026</div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">ICMI'26 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
                             <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2608.18401" target="_blank" rel="noopener">Multimodal Rapport Estimation in Real-World HRI</a></h3>
-                            <div class="pub-authors mb-1">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
-                            <div class="pub-venue mb-0">ICMI 2026 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span> <span class="pub-type pub-type-poster">Poster</span></div>
+                            <div class="pub-authors">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026</span></div>
+                        <div class="entry-date">2026</div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">ICMI'26 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
                             <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2607.23037" target="_blank" rel="noopener">Speech Signals Complement LLMs for Predicting Interpersonal Attraction in Speed Dating</a></h3>
-                            <div class="pub-authors mb-1">Yuriko Kikuchi, <strong>Takato Hayashi</strong>, Ryusei Kimura, Naoya Inoue, Ryo Ishii, Shogo Okada</div>
-                            <div class="pub-venue mb-0">ICMI 2026 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span> <span class="pub-type pub-type-poster">Poster</span></div>
+                            <div class="pub-authors">Yuriko Kikuchi, <strong>Takato Hayashi</strong>, Ryusei Kimura, Naoya Inoue, Ryo Ishii, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026</span></div>
+                        <div class="entry-date">2026</div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">IWSDS'26 <span class="pub-flag" title="Italy (Trento)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
                             <h3 class="pub-title mb-1"><a href="https://aclanthology.org/2026.iwsds-1.33/" target="_blank" rel="noopener">Adaptive Multimodal Sentiment Analysis with Stream-Based Active Learning for Spoken Dialogue Systems</a></h3>
-                            <div class="pub-authors mb-1">Atsuto Ajichi, <strong>Takato Hayashi</strong>, Kazunori Komatani, Shogo Okada</div>
-                            <div class="pub-venue mb-0">IWSDS 2026 <span class="pub-flag" title="Italy (Trento)">🇮🇹</span> <span class="pub-type pub-type-poster">Poster</span></div>
+                            <div class="pub-authors">Atsuto Ajichi, <strong>Takato Hayashi</strong>, Kazunori Komatani, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026</span></div>
+                        <div class="entry-date">2026</div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">FG'25 <span class="pub-flag" title="United States (Clearwater)">🇺🇸</span></span> <span class="pub-type pub-type-oral">Oral</span></div>
                             <h3 class="pub-title mb-1"><a href="https://ieeexplore.ieee.org/document/11099120" target="_blank" rel="noopener">Investigating Role of Big Five Personality Traits in Audio-Visual Rapport Estimation</a></h3>
-                            <div class="pub-authors mb-1"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Shogo Okada</div>
-                            <div class="pub-venue mb-0">FG 2025 <span class="pub-flag" title="United States (Clearwater)">🇺🇸</span> <span class="pub-type pub-type-oral">Oral</span></div>
+                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2025</span></div>
+                        <div class="entry-date">2025</div>
                     </div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between mb-4">
+                    <div class="entry">
                         <div class="flex-grow-1">
+                            <div class="pub-venue"><span class="venue-tag">HCII'24 <span class="pub-flag" title="United States (Washington, DC)">🇺🇸</span></span> <span class="pub-type pub-type-oral">Oral</span></div>
                             <h3 class="pub-title mb-1"><a href="https://link.springer.com/chapter/10.1007/978-3-031-61312-8_2" target="_blank" rel="noopener">Rapport Prediction Using Pairwise Learning in Dyadic Conversations among Strangers and among Friends</a></h3>
-                            <div class="pub-authors mb-1"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Fumio Nihei, Atsushi Fukayama, Shogo Okada</div>
-                            <div class="pub-venue mb-0">HCII 2024 <span class="pub-flag" title="United States (Washington, DC)">🇺🇸</span> <span class="pub-type pub-type-oral">Oral</span></div>
+                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Fumio Nihei, Atsushi Fukayama, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2024</span></div>
+                        <div class="entry-date">2024</div>
                     </div>
 
-                    <div class="subheading mb-4">プレプリント</div>
-                    <div class="d-flex flex-column flex-md-row justify-content-between">
+                    <div class="group-title">プレプリント</div>
+                    <div class="entry">
                         <div class="flex-grow-1">
                             <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2606.15629" target="_blank" rel="noopener">XPASS-Vis: A Dataset for Cross-Domain Personalized Image Aesthetic Assessment</a></h3>
-                            <div class="pub-authors mb-1"><strong>Takato Hayashi</strong>, Hiroaki Takahara, Candy Olivia Mawalim, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
-                            <div class="pub-venue mb-0">arXiv preprint</div>
+                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Hiroaki Takahara, Candy Olivia Mawalim, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026</span></div>
+                        <div class="entry-date">2026</div>
                     </div>
                 </div>
             </section>
-            <hr class="m-0" />
             <!-- Education-->
-            <section class="resume-section" id="education">
+            <section class="page-section" id="education">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">学歴</h2>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <h2>学歴</h2>
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/jaist_new.jpg" alt="北陸先端科学技術大学院大学 (JAIST) ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">北陸先端科学技術大学院大学 (JAIST)</h3>
                                 <div class="subheading mb-1">先端科学技術研究科 博士後期課程</div>
-                                <div>岡田研究室</div>
+                                <div class="note">岡田研究室</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2024年4月 - 現在</span></div>
+                        <div class="entry-date">2024年4月 - 現在</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/jaist_new.jpg" alt="北陸先端科学技術大学院大学 (JAIST) ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">北陸先端科学技術大学院大学 (JAIST)</h3>
                                 <div class="subheading mb-1">先端科学技術研究科 博士前期課程</div>
-                                <div>岡田研究室</div>
+                                <div class="note">岡田研究室</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2021年4月 - 2024年3月</span></div>
+                        <div class="entry-date">2021年4月 - 2024年3月</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/tottori.png" alt="鳥取大学 ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">鳥取大学</h3>
                                 <div class="subheading mb-1">農学部 生命環境農学科 学士課程</div>
-                                <div>松田研究室</div>
+                                <div class="note">松田研究室</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2017年4月 - 2021年3月</span></div>
+                        <div class="entry-date">2017年4月 - 2021年3月</div>
                     </div>
                 </div>
             </section>
-            <hr class="m-0" />
             <!-- Experience-->
-            <section class="resume-section" id="experience">
+            <section class="page-section" id="experience">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">職歴</h2>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <h2>職歴</h2>
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/boost.png" alt="次世代AI人材育成プログラム (BOOST) ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">次世代AI人材育成プログラム(BOOST) 研究員</h3>
                                 <div class="subheading mb-1">科学技術振興機構 (JST)</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2024年4月 - 現在</span></div>
+                        <div class="entry-date">2024年4月 - 現在</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/jaist_new.jpg" alt="北陸先端科学技術大学院大学 (JAIST) ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">リサーチアシスタント</h3>
                                 <div class="subheading mb-1">JAIST 岡田研究室</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2021年10月 - 現在</span></div>
+                        <div class="entry-date">2021年10月 - 現在</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/dioptra.png" alt="株式会社Dioptra ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">機械学習エンジニア</h3>
                                 <div class="subheading mb-1">株式会社Dioptra</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2025年3月 - 2026年10月</span></div>
+                        <div class="entry-date">2025年3月 - 2026年10月</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/ntt.png" alt="NTT株式会社 ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">研究インターンシップ</h3>
                                 <div class="subheading mb-1">NTT株式会社 コミュニケーション科学基礎研究所</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2024年1月</span></div>
+                        <div class="entry-date">2024年1月</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/nara.png" alt="奈良クラブ株式会社 ロゴ" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">試合分析インターンシップ</h3>
                                 <div class="subheading mb-1">奈良クラブ株式会社</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2019年2月 - 2019年8月</span></div>
+                        <div class="entry-date">2019年2月 - 2019年8月</div>
                     </div>
                 </div>
             </section>
-            <hr class="m-0" />
             <!-- Awards-->
-            <section class="resume-section" id="awards">
+            <section class="page-section" id="awards">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">受賞</h2>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <h2>受賞</h2>
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/award.jpg" alt="表彰状" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">特集テーマセッション賞（心情認知学）</h3>
                                 <div class="subheading mb-1">電子情報通信学会 HCGシンポジウム</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026年12月</span></div>
+                        <div class="entry-date">2026年12月</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/award.jpg" alt="表彰状" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1">MIRU学生奨励賞</h3>
                                 <div class="subheading mb-1">第29回 画像の認識・理解シンポジウム (MIRU)</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2026年8月</span></div>
+                        <div class="entry-date">2026年8月</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/award.jpg" alt="表彰状" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1"><a href="https://www.jaist.ac.jp/whatsnew/award/2026/02/16-1.html" target="_blank" rel="noopener">特集テーマセッション賞（ソーシャルインタラクション）</a> [*共著]</h3>
                                 <div class="subheading mb-1">電子情報通信学会 HCGシンポジウム</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2025年12月</span></div>
+                        <div class="entry-date">2025年12月</div>
                     </div>
-                    <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                        <div class="d-flex flex-grow-1">
+                    <div class="entry">
+                        <div class="entry-main">
                             <img class="org-logo" src="img/logos/award.jpg" alt="表彰状" loading="lazy" />
                             <div class="flex-grow-1">
                                 <h3 class="pub-title mb-1"><a href="https://www.jaist.ac.jp/whatsnew/award/2024/03/26-1.html" target="_blank" rel="noopener">成績優秀学生賞</a></h3>
                                 <div class="subheading mb-1">映像情報メディア学会 北陸支部</div>
                             </div>
                         </div>
-                        <div class="flex-shrink-0"><span class="text-primary">2023年3月</span></div>
+                        <div class="entry-date">2023年3月</div>
                     </div>
                 </div>
             </section>
-            <hr class="m-0" />
             <!-- Activities-->
-            <section class="resume-section" id="activities">
+            <section class="page-section" id="activities">
                 <div class="resume-section-content">
-                    <h2 class="mb-5">学術貢献活動</h2>
+                    <h2>学術貢献活動</h2>
 
-                    <div class="subheading mb-4">学会活動</div>
+                    <div class="group-title">学会活動</div>
                     <div class="mb-5">
-                        <div class="d-flex flex-column flex-md-row justify-content-between">
-                            <div class="d-flex flex-grow-1">
+                        <div class="entry">
+                            <div class="entry-main">
                                 <img class="org-logo" src="img/logos/acii.png" alt="ACII ロゴ" loading="lazy" />
                                 <div class="flex-grow-1">
                                     <h3 class="pub-title mb-1">Program Committee Member</h3>
                                     <div class="pub-venue mb-0">International Conference on Affective Computing and Intelligent Interaction (ACII)</div>
                                 </div>
                             </div>
-                            <div class="flex-shrink-0"><span class="text-primary">2026-</span></div>
+                            <div class="entry-date">2026-</div>
                         </div>
                     </div>
 
-                    <div class="subheading mb-4">登壇・発表</div>
+                    <div class="group-title">登壇・発表</div>
                     <div class="timeline">
-                        <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                            <div class="d-flex flex-grow-1">
+                        <div class="entry">
+                            <div class="entry-main">
                                 <img class="org-logo" src="img/logos/mirai.jpg" alt="未来の博士フェス2026 ロゴ" loading="lazy" />
                                 <div class="flex-grow-1">
                                     <h3 class="pub-title mb-1"><a href="https://www.jst.go.jp/jisedai/mirainohakushi2026/" target="_blank" rel="noopener">未来の博士フェス2026</a></h3>
                                     <div class="pub-venue mb-0">ポスターセッション</div>
                                 </div>
                             </div>
-                            <div class="flex-shrink-0"><span class="text-primary">2026</span></div>
+                            <div class="entry-date">2026</div>
                         </div>
-                        <div class="timeline-item d-flex flex-column flex-md-row justify-content-between">
-                            <div class="d-flex flex-grow-1">
+                        <div class="entry">
+                            <div class="entry-main">
                                 <img class="org-logo" src="img/logos/spring_sympo.jpg" alt="JAIST BOOST-SPRING SYMPOSIUM ロゴ" loading="lazy" />
                                 <div class="flex-grow-1">
                                     <h3 class="pub-title mb-1"><a href="https://www.jaist.ac.jp/jisedai/report20250214-2-1.html" target="_blank" rel="noopener">JAIST BOOST-SPRING SYMPOSIUM「生成AIで世界はこう変わる」</a></h3>
                                     <div class="pub-venue mb-0">パネル討論会</div>
                                 </div>
                             </div>
-                            <div class="flex-shrink-0"><span class="text-primary">2025</span></div>
+                            <div class="entry-date">2025</div>
                         </div>
                     </div>
                 </div>
             </section>
-        </div>
+        </main>
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+        <script src="js/scripts.js?v=3"></script>
     </body>
 </html>

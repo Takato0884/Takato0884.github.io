@@ -9,14 +9,32 @@
 
 window.addEventListener('DOMContentLoaded', event => {
 
-    // Activate Bootstrap scrollspy on the main nav element
-    const sideNav = document.body.querySelector('#sideNav');
-    if (sideNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#sideNav',
-            rootMargin: '0px 0px -40%',
+    // Highlight the nav link of the section currently in view
+    const navLinks = [...document.querySelectorAll('#mainNav .nav-link')];
+    const sections = navLinks.map(link => document.querySelector(link.hash));
+    const updateActiveLink = () => {
+        const atBottom = window.scrollY > 0 &&
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        let current = 0;
+        sections.forEach((section, i) => {
+            if (section.getBoundingClientRect().top <= window.innerHeight * 0.3) current = i;
         });
+        // The last section may be too short to ever reach the top
+        if (atBottom) current = sections.length - 1;
+        navLinks.forEach((link, i) => link.classList.toggle('active', i === current));
     };
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    window.addEventListener('resize', updateActiveLink);
+    updateActiveLink();
+
+    // Switch between night mode (default) and light mode, and remember the choice
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+        const root = document.documentElement;
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light';
+        else delete root.dataset.theme;
+        try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { /* storage blocked */ }
+    });
 
     // Collapse responsive navbar when toggler is visible
     const navbarToggler = document.body.querySelector('.navbar-toggler');
