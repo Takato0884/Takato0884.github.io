@@ -11196,6 +11196,9 @@ html[lang="ja"] #about h1 {
   border-radius: 0.625rem;
   background-color: var(--card);
 }
+#publications .flex-grow-1 {
+  min-width: 0;
+}
 #publications .entry + .entry {
   margin-top: 1rem;
 }
@@ -11303,6 +11306,17 @@ html[lang="ja"] #about h1 {
   vertical-align: 0.1em;
   white-space: nowrap;
 }
+/* Teaser figure, left of each paper (hidden on small screens) */
+.pub-teaser {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 12rem;
+  height: 7.5rem;
+  padding: 0.3rem;
+  border-radius: 0.375rem;
+  background-color: #fff; /* figures are drawn for white */
+  object-fit: contain;
+}
 .org-logo {
   flex: 0 0 auto;
   width: 4rem;
@@ -11319,6 +11333,9 @@ html[lang="ja"] #about h1 {
   }
   #publications .entry {
     padding: 1rem 1.15rem;
+  }
+  .pub-teaser {
+    display: none;
   }
   .entry-main {
     gap: 1rem;
