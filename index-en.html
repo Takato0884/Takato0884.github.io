@@ -20,7 +20,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css?v=34" rel="stylesheet" />
+        <link href="css/styles.css?v=35" rel="stylesheet" />
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -84,93 +84,112 @@
             <section class="page-section" id="publications">
                 <div class="resume-section-content">
                     <h2>Publications</h2>
-
-                    <div class="group-title">Journal Articles (Peer-Reviewed)</div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/Access2023.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">IEEE Access</span> <span class="pub-type pub-type-if">IF=3.4</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://ieeexplore.ieee.org/document/10158500" target="_blank" rel="noopener">A Ranking Model for Evaluation of Conversation Partners Based on Rapport Levels</a></h3>
-                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Candy Olivia Mawalim, Ryo Ishii, Akira Morikawa, Atsushi Fukayama, Takao Nakamura, Shogo Okada</div>
+                    <!-- Filters: shown by scripts.js, which also adds one button per year. Each paper needs data-type and data-role -->
+                    <div class="pub-filters" role="group" aria-label="Filter publications" hidden>
+                        <div class="filter-row" role="group" aria-label="Type" data-filter="type">
+                            <span class="filter-label" aria-hidden="true">Type</span>
+                            <button class="filter-btn" type="button" data-value="" aria-pressed="true">All</button>
+                            <button class="filter-btn" type="button" data-value="journal" aria-pressed="false">Journal</button>
+                            <button class="filter-btn" type="button" data-value="conference" aria-pressed="false">Conference</button>
+                            <button class="filter-btn" type="button" data-value="preprint" aria-pressed="false">Preprint</button>
                         </div>
-                        <div class="entry-date">2023</div>
-                    </div>
-
-                    <div class="group-title">International Conferences (Peer-Reviewed)</div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/ICLR2027.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">ICLR'27 <span class="pub-flag" title="United States">🇺🇸</span></span></div>
-                            <h3 class="pub-title mb-1"><a href="https://openreview.net/forum?id=va3kwdYWXR" target="_blank" rel="noopener">Faithful Textual Explanations for Interpretable Image Aesthetic Assessment</a></h3>
-                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Kalin Stefanov, Candy Olivia Mawalim, Hiroaki Takahara, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
+                        <div class="filter-row" role="group" aria-label="Author" data-filter="role">
+                            <span class="filter-label" aria-hidden="true">Author</span>
+                            <button class="filter-btn" type="button" data-value="" aria-pressed="true">All</button>
+                            <button class="filter-btn" type="button" data-value="first" aria-pressed="false">First author</button>
+                            <button class="filter-btn" type="button" data-value="co" aria-pressed="false">Co-author</button>
                         </div>
-                        <div class="entry-date">2027</div>
-                    </div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/HAI2026.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">HAI'26 <span class="pub-flag" title="Japan (Fukuoka)">🇯🇵</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://dl.acm.org/doi/10.1145/3841580.3845665" target="_blank" rel="noopener">Examining the Relationship between User Closing Behavior and Rapport in Real-World Human-Robot Interaction</a></h3>
-                            <div class="pub-authors">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+                        <div class="filter-row" role="group" aria-label="Year" data-filter="year">
+                            <span class="filter-label" aria-hidden="true">Year</span>
+                            <button class="filter-btn" type="button" data-value="" aria-pressed="true">All</button>
                         </div>
-                        <div class="entry-date">2026</div>
+                        <div class="filter-count" role="status" data-template="{n} of {total} papers"></div>
                     </div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/ICMI2026_rapport.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">ICMI'26 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2608.18401" target="_blank" rel="noopener">Multimodal Rapport Estimation in Real-World HRI</a></h3>
-                            <div class="pub-authors">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+                    <!-- Newest first -->
+                    <div class="pub-list">
+                        <div class="entry" data-type="conference" data-role="first">
+                            <img class="pub-teaser" src="img/teaser/ICLR2027.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">ICLR'27 <span class="pub-flag" title="United States">🇺🇸</span></span></div>
+                                <h3 class="pub-title mb-1"><a href="https://openreview.net/forum?id=va3kwdYWXR" target="_blank" rel="noopener">Faithful Textual Explanations for Interpretable Image Aesthetic Assessment</a></h3>
+                                <div class="pub-authors"><strong>Takato Hayashi</strong>, Kalin Stefanov, Candy Olivia Mawalim, Hiroaki Takahara, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2027</div>
                         </div>
-                        <div class="entry-date">2026</div>
-                    </div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/ICMI2026_dating.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">ICMI'26 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2607.23037" target="_blank" rel="noopener">Speech Signals Complement LLMs for Predicting Interpersonal Attraction in Speed Dating</a></h3>
-                            <div class="pub-authors">Yuriko Kikuchi, <strong>Takato Hayashi</strong>, Ryusei Kimura, Naoya Inoue, Ryo Ishii, Shogo Okada</div>
+                        <div class="entry" data-type="conference" data-role="co">
+                            <img class="pub-teaser" src="img/teaser/HAI2026.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">HAI'26 <span class="pub-flag" title="Japan (Fukuoka)">🇯🇵</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://dl.acm.org/doi/10.1145/3841580.3845665" target="_blank" rel="noopener">Examining the Relationship between User Closing Behavior and Rapport in Real-World Human-Robot Interaction</a></h3>
+                                <div class="pub-authors">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2026</div>
                         </div>
-                        <div class="entry-date">2026</div>
-                    </div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/IWSDS2026.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">IWSDS'26 <span class="pub-flag" title="Italy (Trento)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://aclanthology.org/2026.iwsds-1.33/" target="_blank" rel="noopener">Adaptive Multimodal Sentiment Analysis with Stream-Based Active Learning for Spoken Dialogue Systems</a></h3>
-                            <div class="pub-authors">Atsuto Ajichi, <strong>Takato Hayashi</strong>, Kazunori Komatani, Shogo Okada</div>
+                        <div class="entry" data-type="conference" data-role="co">
+                            <img class="pub-teaser" src="img/teaser/ICMI2026_rapport.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">ICMI'26 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2608.18401" target="_blank" rel="noopener">Multimodal Rapport Estimation in Real-World HRI</a></h3>
+                                <div class="pub-authors">Akihiro Sakuramoto, <strong>Takato Hayashi</strong>, Ryo Miyoshi, Yuki Okafuji, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2026</div>
                         </div>
-                        <div class="entry-date">2026</div>
-                    </div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/FG2025.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">FG'25 <span class="pub-flag" title="United States (Clearwater)">🇺🇸</span></span> <span class="pub-type pub-type-oral">Oral</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://ieeexplore.ieee.org/document/11099120" target="_blank" rel="noopener">Investigating Role of Big Five Personality Traits in Audio-Visual Rapport Estimation</a></h3>
-                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Shogo Okada</div>
+                        <div class="entry" data-type="conference" data-role="co">
+                            <img class="pub-teaser" src="img/teaser/ICMI2026_dating.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">ICMI'26 <span class="pub-flag" title="Italy (Napoli)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2607.23037" target="_blank" rel="noopener">Speech Signals Complement LLMs for Predicting Interpersonal Attraction in Speed Dating</a></h3>
+                                <div class="pub-authors">Yuriko Kikuchi, <strong>Takato Hayashi</strong>, Ryusei Kimura, Naoya Inoue, Ryo Ishii, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2026</div>
                         </div>
-                        <div class="entry-date">2025</div>
-                    </div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/HCII2024.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">HCII'24 <span class="pub-flag" title="United States (Washington, DC)">🇺🇸</span></span> <span class="pub-type pub-type-oral">Oral</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://link.springer.com/chapter/10.1007/978-3-031-61312-8_2" target="_blank" rel="noopener">Rapport Prediction Using Pairwise Learning in Dyadic Conversations among Strangers and among Friends</a></h3>
-                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Fumio Nihei, Atsushi Fukayama, Shogo Okada</div>
+                        <div class="entry" data-type="preprint" data-role="first">
+                            <img class="pub-teaser" src="img/teaser/XPASS.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">arXiv</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2606.15629" target="_blank" rel="noopener">XPASS-Vis: A Dataset for Cross-Domain Personalized Image Aesthetic Assessment</a></h3>
+                                <div class="pub-authors"><strong>Takato Hayashi</strong>, Hiroaki Takahara, Candy Olivia Mawalim, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2026</div>
                         </div>
-                        <div class="entry-date">2024</div>
-                    </div>
-
-                    <div class="group-title">Preprints</div>
-                    <div class="entry">
-                        <img class="pub-teaser" src="img/teaser/XPASS.png" alt="" loading="lazy" />
-                        <div class="flex-grow-1">
-                            <div class="pub-venue"><span class="venue-tag">arXiv</span></div>
-                            <h3 class="pub-title mb-1"><a href="https://arxiv.org/abs/2606.15629" target="_blank" rel="noopener">XPASS-Vis: A Dataset for Cross-Domain Personalized Image Aesthetic Assessment</a></h3>
-                            <div class="pub-authors"><strong>Takato Hayashi</strong>, Hiroaki Takahara, Candy Olivia Mawalim, Hiromi Narimatsu, Akisato Kimura, Shiro Kumano, Shogo Okada</div>
+                        <div class="entry" data-type="conference" data-role="co">
+                            <img class="pub-teaser" src="img/teaser/IWSDS2026.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">IWSDS'26 <span class="pub-flag" title="Italy (Trento)">🇮🇹</span></span> <span class="pub-type pub-type-poster">Poster</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://aclanthology.org/2026.iwsds-1.33/" target="_blank" rel="noopener">Adaptive Multimodal Sentiment Analysis with Stream-Based Active Learning for Spoken Dialogue Systems</a></h3>
+                                <div class="pub-authors">Atsuto Ajichi, <strong>Takato Hayashi</strong>, Kazunori Komatani, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2026</div>
                         </div>
-                        <div class="entry-date">2026</div>
+                        <div class="entry" data-type="conference" data-role="first">
+                            <img class="pub-teaser" src="img/teaser/FG2025.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">FG'25 <span class="pub-flag" title="United States (Clearwater)">🇺🇸</span></span> <span class="pub-type pub-type-oral">Oral</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://ieeexplore.ieee.org/document/11099120" target="_blank" rel="noopener">Investigating Role of Big Five Personality Traits in Audio-Visual Rapport Estimation</a></h3>
+                                <div class="pub-authors"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2025</div>
+                        </div>
+                        <div class="entry" data-type="conference" data-role="first">
+                            <img class="pub-teaser" src="img/teaser/HCII2024.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">HCII'24 <span class="pub-flag" title="United States (Washington, DC)">🇺🇸</span></span> <span class="pub-type pub-type-oral">Oral</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://link.springer.com/chapter/10.1007/978-3-031-61312-8_2" target="_blank" rel="noopener">Rapport Prediction Using Pairwise Learning in Dyadic Conversations among Strangers and among Friends</a></h3>
+                                <div class="pub-authors"><strong>Takato Hayashi</strong>, Ryusei Kimura, Ryo Ishii, Fumio Nihei, Atsushi Fukayama, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2024</div>
+                        </div>
+                        <div class="entry" data-type="journal" data-role="first">
+                            <img class="pub-teaser" src="img/teaser/Access2023.png" alt="" loading="lazy" />
+                            <div class="flex-grow-1">
+                                <div class="pub-venue"><span class="venue-tag">IEEE Access</span> <span class="pub-type pub-type-if">IF=3.4</span></div>
+                                <h3 class="pub-title mb-1"><a href="https://ieeexplore.ieee.org/document/10158500" target="_blank" rel="noopener">A Ranking Model for Evaluation of Conversation Partners Based on Rapport Levels</a></h3>
+                                <div class="pub-authors"><strong>Takato Hayashi</strong>, Candy Olivia Mawalim, Ryo Ishii, Akira Morikawa, Atsushi Fukayama, Takao Nakamura, Shogo Okada</div>
+                            </div>
+                            <div class="entry-date">2023</div>
+                        </div>
                     </div>
+                    <p class="pub-empty" hidden>No papers match these filters.</p>
                 </div>
             </section>
             <!-- Education-->
@@ -272,6 +291,6 @@
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js?v=3"></script>
+        <script src="js/scripts.js?v=4"></script>
     </body>
 </html>

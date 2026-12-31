@@ -36,6 +36,42 @@ window.addEventListener('DOMContentLoaded', event => {
         try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { /* storage blocked */ }
     });
 
+    // Filter publications by type, author role and year
+    const filters = document.querySelector('.pub-filters');
+    const papers = [...document.querySelectorAll('.pub-list .entry')];
+    papers.forEach(paper => {
+        paper.dataset.year = paper.querySelector('.entry-date').textContent.trim();
+    });
+    const yearRow = filters.querySelector('[data-filter="year"]');
+    [...new Set(papers.map(paper => paper.dataset.year))].sort().reverse().forEach(year => {
+        const button = yearRow.querySelector('.filter-btn').cloneNode();
+        button.dataset.value = button.textContent = year;
+        button.setAttribute('aria-pressed', 'false');
+        yearRow.append(button);
+    });
+    const selected = { type: '', role: '', year: '' }; // '' means "all"
+    const applyFilters = () => {
+        let shown = 0;
+        papers.forEach(paper => {
+            paper.hidden = Object.entries(selected).some(([key, value]) => value && paper.dataset[key] !== value);
+            if (!paper.hidden) shown++;
+        });
+        const count = filters.querySelector('.filter-count');
+        count.textContent = count.dataset.template.replace('{n}', shown).replace('{total}', papers.length);
+        document.querySelector('.pub-empty').hidden = shown > 0;
+        updateActiveLink();
+    };
+    filters.addEventListener('click', event => {
+        const button = event.target.closest('.filter-btn');
+        if (!button) return;
+        const row = button.closest('.filter-row');
+        selected[row.dataset.filter] = button.dataset.value;
+        row.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        applyFilters();
+    });
+    applyFilters();
+    filters.hidden = false;
+
     // Collapse responsive navbar when toggler is visible
     const navbarToggler = document.body.querySelector('.navbar-toggler');
     const responsiveNavItems = [].slice.call(
