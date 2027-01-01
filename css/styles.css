@@ -11091,6 +11091,10 @@ html[lang="ja"] #about h1 {
 .about-lead {
   margin: 1.5rem 0 0;
 }
+.about-lead a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
 .keywords {
   margin: 1rem 0 0;
   font-size: 0.95rem;

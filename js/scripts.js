@@ -36,24 +36,18 @@ window.addEventListener('DOMContentLoaded', event => {
         try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { /* storage blocked */ }
     });
 
-    // Filter publications by type, author role and year
+    // Filter publications by type and author role; each button turns its papers on or off
     const filters = document.querySelector('.pub-filters');
+    const filterRows = [...filters.querySelectorAll('.filter-row')];
     const papers = [...document.querySelectorAll('.pub-list .entry')];
-    papers.forEach(paper => {
-        paper.dataset.year = paper.querySelector('.entry-date').textContent.trim();
-    });
-    const yearRow = filters.querySelector('[data-filter="year"]');
-    [...new Set(papers.map(paper => paper.dataset.year))].sort().reverse().forEach(year => {
-        const button = yearRow.querySelector('.filter-btn').cloneNode();
-        button.dataset.value = button.textContent = year;
-        button.setAttribute('aria-pressed', 'false');
-        yearRow.append(button);
-    });
-    const selected = { type: '', role: '', year: '' }; // '' means "all"
     const applyFilters = () => {
+        const on = filterRows.map(row => ({
+            key: row.dataset.filter,
+            values: [...row.querySelectorAll('[aria-pressed="true"]')].map(button => button.dataset.value)
+        }));
         let shown = 0;
         papers.forEach(paper => {
-            paper.hidden = Object.entries(selected).some(([key, value]) => value && paper.dataset[key] !== value);
+            paper.hidden = !on.every(({ key, values }) => values.includes(paper.dataset[key]));
             if (!paper.hidden) shown++;
         });
         const count = filters.querySelector('.filter-count');
@@ -64,9 +58,7 @@ window.addEventListener('DOMContentLoaded', event => {
     filters.addEventListener('click', event => {
         const button = event.target.closest('.filter-btn');
         if (!button) return;
-        const row = button.closest('.filter-row');
-        selected[row.dataset.filter] = button.dataset.value;
-        row.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
         applyFilters();
     });
     applyFilters();
